@@ -64,7 +64,7 @@ ALS The CP/M Card는 빈 슬롯 어디에나, 5.25인치 Disk II 컨트롤러는
 MAME 루트 디렉터리에서 실행합니다. 이 예는 두 저장소를 같은 상위 폴더에 clone한 경우입니다.
 
 ```bash
-./apple2e.exe apple2e -window -nomaximize -sl4 cpmcard \
+./apple2e.exe apple2e -window -nomaximize -sl4 alscpmcard \
   -flop1 "../TheCPMCard/CPM/CPM.Disk1.DSK" \
   -flop2 "../TheCPMCard/CPM/GSX-80 VERSION 1.1/GSX80D1.DSK"
 ```
@@ -81,12 +81,12 @@ MAME는 기본적으로 전체 화면으로 실행됩니다. `-window -nomaximiz
 
 ### AppleWin에 적용하고 빌드
 
-AppleWin 커밋 `4a43bcdb`(upstream master)를 기준으로 작성했습니다. 패치는 새 파일 `source/ALSCPMCard.{h,cpp}`와 카드 등록·명령줄·VS 프로젝트·도움말 변경을 모두 담고 있습니다(`applewin/source/`는 같은 카드 소스의 사본).
+AppleWin 커밋 `7fd7fd7c`(upstream master)를 기준으로 작성했습니다. 같은 변경을 AppleWin에 [PR #1542](https://github.com/AppleWin/AppleWin/pull/1542)로 제출했습니다. 패치는 새 파일 `source/ALSCPMCard.{h,cpp}`와 카드 등록·명령줄·VS 프로젝트·도움말 변경을 모두 담고 있습니다(`applewin/source/`는 같은 카드 소스의 사본).
 
 ```bash
 git clone https://github.com/AppleWin/AppleWin.git
 cd AppleWin
-git checkout 4a43bcdb
+git checkout 7fd7fd7c
 git am ../TheCPMCard/applewin/applewin-cpmcard.patch
 ```
 
@@ -101,10 +101,10 @@ MSBuild AppleWin-VS2026.vcxproj /p:Configuration=Release /p:Platform=Win32 /p:Pl
 설정 화면의 슬롯 목록에서 "ALS CP/M Card"를 고르거나 명령줄을 씁니다. 시작 메뉴에서 `4`를 누르면 `A>`입니다.
 
 ```bash
-Release\AppleWin.exe -s5 cpmcard -d1 "..\TheCPMCard\CPM\CPM.Disk1.DSK"
+Release\AppleWin.exe -s5 alscpmcard -d1 "..\TheCPMCard\CPM\CPM.Disk1.DSK"
 ```
 
-- Microsoft Z-80 SoftCard(`-sN z80` 또는 `-sN softcard`)와는 동시에 꽂을 수 없습니다(Z80 카드는 하나만).
+- Microsoft Z-80 SoftCard(`-sN softcard`)와는 동시에 꽂을 수 없습니다(Z80 카드는 하나만).
 - 구현: AppleWin의 단일 Z80(VICE 코어)에 "보드" 연결 지점(`Z80Board`)을 추가해 카드가 메모리·I/O·클럭(뱅크 1 6 MHz + M1 연장, 뱅크 0 3 MHz)·레벨 `/INT`(IM 0/1/2)를 공급합니다. 보드가 없으면 SoftCard는 기존과 같습니다.
 - AppleWin은 한 번에 한 CPU만 돌리므로, 6502가 버스를 가진 동안 Z80이 자기 RAM에서 계속 도는 동작은 없습니다. CP/M Plus 3.01C는 항상 Apple 메모리에서 버스를 넘기므로 결과는 같습니다.
 - 확인: CP/M Plus 3.01C 부팅, `DIR`, `DATE`(흐르는 시계). SoftCard의 Microsoft CP/M 2.20B도 그대로 동작.

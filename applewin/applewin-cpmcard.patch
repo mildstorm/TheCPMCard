@@ -1,4 +1,4 @@
-From 60a4d92c069ccf02b44db896d3609d3ab443fed0 Mon Sep 17 00:00:00 2001
+From 016532f513e4a9118549e8efd1dafb941f29cde7 Mon Sep 17 00:00:00 2001
 From: mildstorm <mildstorm@gmail.com>
 Date: Fri, 13 Nov 2026 01:58:07 +0900
 Subject: [PATCH] Add the ALS CP/M Card (Advanced Logic Systems "The CP/M
@@ -15,8 +15,8 @@ modelled from its schematic and board photos
 - Z80VICE: a Z80Board hook for memory, I/O, clock and a level /INT
   (IM 0/1/2, EI delay, HALT); without one the SoftCard runs as before.
   6 MHz in bank 1 with the M1 stretch, 3 MHz in bank 0.
-- Slot option "ALS CP/M Card"; command line -sN cpmcard, and -sN z80 or
-  softcard for the SoftCard. Only one Z80 card at a time.
+- Slot option "ALS CP/M Card"; command line -sN alscpmcard, and -sN softcard
+  for the SoftCard. Only one Z80 card at a time.
 
 Tested: CP/M Plus 3.01C boots, DIR and DATE (running clock) work;
 Microsoft CP/M 2.20B on the SoftCard unchanged.
@@ -128,16 +128,16 @@ index 15796760..95897e8a 100644
        <Filter>Source Files\Debugger</Filter>
      </ClInclude>
 diff --git a/help/CommandLine.html b/help/CommandLine.html
-index 2d2d9deb..50a0ae97 100644
+index 2d2d9deb..da5f6702 100644
 --- a/help/CommandLine.html
 +++ b/help/CommandLine.html
 @@ -68,6 +68,12 @@
  		Insert a SSC into slot 2.<br><br>
  		-s3 vidhd<br>
  		Insert a VidHD card into slot 3.<br><br>
-+		-s&lt;n&gt; &lt;z80|softcard&gt;<br>
++		-s&lt;n&gt; softcard<br>
 +		Insert a Microsoft Z-80 SoftCard into slot &lt;n&gt; (1-7).<br><br>
-+		-s&lt;n&gt; cpmcard<br>
++		-s&lt;n&gt; alscpmcard<br>
 +		Insert an Advanced Logic Systems "The CP/M Card" (6 MHz Z80B with 64K, for CP/M Plus 3.01) into slot &lt;n&gt; (1-7).<br>
 +		Only one Z80 card can be fitted: CP/M for either card finds its card by writing every slot's $Cn00, so the other card would answer too.<br>
 +		Disk images: <a href="https://github.com/mildstorm/TheCPMCard">github.com/mildstorm/TheCPMCard</a> (CPM/CPM.Disk1.DSK is the CP/M Plus 3.01C system disk; at its menu press 4 for the A&gt; prompt).<br><br>
@@ -563,19 +563,19 @@ index e14a56fb..67b6f5d7 100644
 +	class ALSCPMCard* m_pALSCPMCard;
  };
 diff --git a/source/CmdLine.cpp b/source/CmdLine.cpp
-index 2abd2ba1..6141e32f 100644
+index 2abd2ba1..accb11ac 100644
 --- a/source/CmdLine.cpp
 +++ b/source/CmdLine.cpp
 @@ -252,6 +252,16 @@ bool ProcessCmdLine(LPSTR lpCmdLine)
  				{
  					g_cmdLine.slotInfo[slot].card = CT_BreakpointCard;
  				}
-+				else if (strcmp(lpCmdLine, "z80") == 0 || strcmp(lpCmdLine, "softcard") == 0)
++				else if (strcmp(lpCmdLine, "softcard") == 0)
 +				{
 +					if (!CardInstanceExists(CT_Z80) && !CardInstanceExists(CT_ALSCPM))
 +						g_cmdLine.slotInfo[slot].card = CT_Z80;
 +				}
-+				else if (strcmp(lpCmdLine, "cpmcard") == 0)	// ALS The CP/M Card
++				else if (strcmp(lpCmdLine, "alscpmcard") == 0)	// ALS The CP/M Card
 +				{
 +					if (!CardInstanceExists(CT_Z80) && !CardInstanceExists(CT_ALSCPM))
 +						g_cmdLine.slotInfo[slot].card = CT_ALSCPM;

@@ -64,7 +64,7 @@ Install the ALS CP/M card in any free slot and a 5.25-inch Disk II controller in
 Run it from the MAME source directory. This example assumes the MAME and TheCPMCard repositories are sibling directories:
 
 ```bash
-./apple2e.exe apple2e -window -nomaximize -sl4 cpmcard \
+./apple2e.exe apple2e -window -nomaximize -sl4 alscpmcard \
   -flop1 "../TheCPMCard/CPM/CPM.Disk1.DSK" \
   -flop2 "../TheCPMCard/CPM/GSX-80 VERSION 1.1/GSX80D1.DSK"
 ```
@@ -81,12 +81,12 @@ The image below shows the complete CP/M Plus 3.01C startup menu:
 
 ### Apply to AppleWin and build
 
-Based on AppleWin commit `4a43bcdb` (upstream master). The patch carries the new `source/ALSCPMCard.{h,cpp}` and the card registration, command line, VS project and help changes. `applewin/source/` holds a copy of the same card sources.
+Based on AppleWin commit `7fd7fd7c` (upstream master). The same change is submitted to AppleWin as [PR #1542](https://github.com/AppleWin/AppleWin/pull/1542). The patch carries the new `source/ALSCPMCard.{h,cpp}` and the card registration, command line, VS project and help changes. `applewin/source/` holds a copy of the same card sources.
 
 ```bash
 git clone https://github.com/AppleWin/AppleWin.git
 cd AppleWin
-git checkout 4a43bcdb
+git checkout 7fd7fd7c
 git am ../TheCPMCard/applewin/applewin-cpmcard.patch
 ```
 
@@ -101,10 +101,10 @@ MSBuild AppleWin-VS2026.vcxproj /p:Configuration=Release /p:Platform=Win32 /p:Pl
 Choose "ALS CP/M Card" in a slot in the configuration dialog, or use the command line. At the startup menu press `4` for the `A>` prompt.
 
 ```bash
-Release\AppleWin.exe -s5 cpmcard -d1 "..\TheCPMCard\CPM\CPM.Disk1.DSK"
+Release\AppleWin.exe -s5 alscpmcard -d1 "..\TheCPMCard\CPM\CPM.Disk1.DSK"
 ```
 
-- It cannot be fitted together with a Microsoft Z-80 SoftCard (`-sN z80` or `-sN softcard`): one Z80 card at a time.
+- It cannot be fitted together with a Microsoft Z-80 SoftCard (`-sN softcard`): one Z80 card at a time.
 - Implementation: AppleWin's single Z80 (the VICE core) gains a board hook (`Z80Board`). Through it the card supplies the memory, I/O, the clock (6 MHz in bank 1 with the M1 stretch, 3 MHz in bank 0) and a level `/INT` (IM 0/1/2). Without a board the SoftCard behaves as before.
 - AppleWin runs one CPU at a time, so the Z80 does not run on from its own RAM while the 6502 has the bus. CP/M Plus 3.01C always hands the bus over from Apple memory, so the result is the same.
 - Verified: CP/M Plus 3.01C boots, and `DIR` and `DATE` (running clock) work. Microsoft CP/M 2.20B on the SoftCard is unchanged.

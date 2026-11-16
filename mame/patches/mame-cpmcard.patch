@@ -569,7 +569,7 @@ index b537e105dee..ce3826c2484 100644
  	device.option_add("ramfactor", A2BUS_RAMFACTOR);           // Applied Engineering RamFactor
  	device.option_add("thclock", A2BUS_THUNDERCLOCK);          // ThunderWare ThunderClock Plus
  	device.option_add("softcard", A2BUS_SOFTCARD);             // Microsoft SoftCard
-+	device.option_add("cpmcard", A2BUS_CPMCARD);               // ALS The CP/M Card
++	device.option_add("alscpmcard", A2BUS_CPMCARD);            // ALS The CP/M Card
  	device.option_add("videoterm", A2BUS_VIDEOTERM);           // Videx VideoTerm
  	device.option_add("ssc", A2BUS_SSC);                       // Apple Super Serial Card
  	device.option_add("ssi", APRICORN_SSI);                    // Apricorn Super Serial Imager
@@ -577,7 +577,7 @@ index b537e105dee..ce3826c2484 100644
  	device.option_add("ramfactor", A2BUS_RAMFACTOR);           // Applied Engineering RamFactor
  	device.option_add("thclock", A2BUS_THUNDERCLOCK);          // ThunderWare ThunderClock Plus
  	device.option_add("softcard", A2BUS_SOFTCARD);             // Microsoft SoftCard
-+	device.option_add("cpmcard", A2BUS_CPMCARD);               // ALS The CP/M Card
++	device.option_add("alscpmcard", A2BUS_CPMCARD);            // ALS The CP/M Card
  	device.option_add("videoterm", A2BUS_VIDEOTERM);           // Videx VideoTerm
  	device.option_add("ssc", A2BUS_SSC);                       // Apple Super Serial Card
  	device.option_add("ssi", APRICORN_SSI);                    // Apricorn Super Serial Imager
@@ -585,7 +585,7 @@ index b537e105dee..ce3826c2484 100644
  	device.option_add("ramfactor", A2BUS_RAMFACTOR);           // Applied Engineering RamFactor
  	device.option_add("thclock", A2BUS_THUNDERCLOCK);          // ThunderWare ThunderClock Plus
  	device.option_add("softcard", A2BUS_SOFTCARD);             // Microsoft SoftCard
-+	device.option_add("cpmcard", A2BUS_CPMCARD);               // ALS The CP/M Card
++	device.option_add("alscpmcard", A2BUS_CPMCARD);            // ALS The CP/M Card
  	device.option_add("videoterm", A2BUS_VIDEOTERM);           // Videx VideoTerm
  	device.option_add("ssc", A2BUS_SSC);                       // Apple Super Serial Card
  	device.option_add("ssi", APRICORN_SSI);                    // Apricorn Super Serial Imager
