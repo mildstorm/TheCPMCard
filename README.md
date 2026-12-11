@@ -111,8 +111,8 @@ Release\AppleWin.exe -s5 alscpmcard -d1 "..\TheCPMCard\CPM\CPM.Disk1.DSK"
 - Microsoft Z-80 SoftCard(`-sN softcard`)와는 동시에 꽂을 수 없습니다(Z80 카드는 하나만).
 - 구현: AppleWin의 단일 Z80(VICE 코어)에 "보드" 연결 지점(`Z80Board`)을 추가해 카드가 메모리·I/O·클럭(뱅크 1 6 MHz + M1 연장, 뱅크 0 3 MHz)·레벨 `/INT`(IM 0/1/2)를 공급합니다. 보드가 없으면 SoftCard는 기존과 같습니다.
 - AppleWin은 한 번에 한 CPU만 돌리므로, 6502가 버스를 가진 동안 Z80이 자기 RAM에서 계속 도는 동작은 없습니다. CP/M Plus 3.01C는 항상 Apple 메모리에서 버스를 넘기므로 결과는 같습니다.
-- 확인: CP/M Plus 3.01C 부팅, `DIR`, `DATE`(흐르는 시계). SoftCard의 Microsoft CP/M 2.20B도 그대로 동작.
-- AppleWin 포팅은 아직 덤프 이전의 계산식으로 U26 표를 만듭니다. 덤프와는 Z80 `$3000-$5FFF`가 다릅니다(아래 "메모리 맵" 참고).
+- U26 표는 덤프한 PROM의 위쪽 256바이트를 소스에 넣어 씁니다(`kU26`).
+- 확인: CP/M Plus 3.01C 부팅, `DIR`, `DATE`(흐르는 시계). 3.01B2로 부팅한 GSX-80 데모(`ALSDEMO`). SoftCard의 Microsoft CP/M 2.20B도 그대로 동작.
 
 아래는 AppleWin에서 `4`, `DIR`을 입력한 화면입니다.
 

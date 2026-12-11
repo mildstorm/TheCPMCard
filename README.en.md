@@ -111,8 +111,8 @@ Release\AppleWin.exe -s5 alscpmcard -d1 "..\TheCPMCard\CPM\CPM.Disk1.DSK"
 - It cannot be fitted together with a Microsoft Z-80 SoftCard (`-sN softcard`): one Z80 card at a time.
 - Implementation: AppleWin's single Z80 (the VICE core) gains a board hook (`Z80Board`). Through it the card supplies the memory, I/O, the clock (6 MHz in bank 1 with the M1 stretch, 3 MHz in bank 0) and a level `/INT` (IM 0/1/2). Without a board the SoftCard behaves as before.
 - AppleWin runs one CPU at a time, so the Z80 does not run on from its own RAM while the 6502 has the bus. CP/M Plus 3.01C always hands the bus over from Apple memory, so the result is the same.
-- Verified: CP/M Plus 3.01C boots, and `DIR` and `DATE` (running clock) work. Microsoft CP/M 2.20B on the SoftCard is unchanged.
-- The AppleWin port still builds the U26 table from the formula used before the dump, which differs from the dump for Z80 `$3000-$5FFF` (see "Memory map" below).
+- The U26 table is the upper 256 bytes of the dumped PROM, built into the source (`kU26`).
+- Verified: CP/M Plus 3.01C boots, and `DIR` and `DATE` (running clock) work; the GSX-80 demo (`ALSDEMO`) draws when booted from 3.01B2. Microsoft CP/M 2.20B on the SoftCard is unchanged.
 
 The image below shows AppleWin after typing `4` and `DIR`:
 
