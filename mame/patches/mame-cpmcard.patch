@@ -94,10 +94,10 @@ index 9ba6a45f4db..a65ba81a397 100644
  
 diff --git a/src/devices/bus/a2bus/a2cpmcard.cpp b/src/devices/bus/a2bus/a2cpmcard.cpp
 new file mode 100644
-index 00000000000..ae6feabe2da
+index 0000000000..99f8bfcaad
 --- /dev/null
 +++ b/src/devices/bus/a2bus/a2cpmcard.cpp
-@@ -0,0 +1,365 @@
+@@ -0,0 +1,363 @@
 +// license:BSD-3-Clause
 +// copyright-holders:Antigravity
 +/*********************************************************************
@@ -172,17 +172,15 @@ index 00000000000..ae6feabe2da
 +      The M1 half T-state is accumulated: every second opcode fetch in
 +      bank 1 costs one extra T-state.
 +
-+    U26 has not been dumped.  Its contents are synthesized from the
-+    behaviour of the CP/M 3.01C boot loader / BIOS:
++    U26 (dumped): the PROM sees Z80 A15 through an inverter (U12), so
++    its index is (Z80 A15-A8) ^ $80; pin 19 (A8 of the PROM) is tied
++    high, so only the upper 256 bytes are used.  The lower half is an
++    identity table.  The upper half gives:
 +        Z80 $0000-$2FFF -> Apple $9000-$BFFF
-+        Z80 $3000-$3FFF -> Apple $F000-$FFFF
-+        Z80 $4000-$5FFF -> Apple $D000-$EFFF
++        Z80 $3000-$5FFF -> Apple $D000-$FFFF
 +        Z80 $6000-$6FFF -> Apple $C000-$CFFF (I/O)
 +        Z80 $7000-$EFFF -> Apple $0000-$7FFF
-+    i.e. Apple = Z80 + $9000 with the $Cxxx / $Fxxx pages swapped.
-+    The PROM sees Z80 A15 through an inverter (U12), so its index is
-+    (Z80 A15-A8) ^ $80; pin 19 (A8 of the PROM) is tied high, so only
-+    the upper 256 bytes are used.
++    (the same 4K remap as the Microsoft SoftCard).
 +
 +*********************************************************************/
 +
@@ -216,6 +214,16 @@ index 00000000000..ae6feabe2da
 +	map(0x0000, 0xffff).rw(FUNC(a2bus_cpmcard_device::z80_io_r), FUNC(a2bus_cpmcard_device::z80_io_w));
 +}
 +
++ROM_START( a2cpmcard )
++	ROM_REGION( 0x200, "prom", 0 )
++	ROM_LOAD( "r29623.u26", 0x000, 0x200, CRC(7b010a70) SHA1(e715c96d01ee99e4d9db0ec2d35833596582a818) )
++ROM_END
++
++const tiny_rom_entry *a2bus_cpmcard_device::device_rom_region() const
++{
++	return ROM_NAME( a2cpmcard );
++}
++
 +//-------------------------------------------------
 +//  device_add_mconfig - add device configuration
 +//-------------------------------------------------
@@ -238,6 +246,7 @@ index 00000000000..ae6feabe2da
 +	device_t(mconfig, type, tag, owner, clock),
 +	device_a2bus_card_interface(mconfig, *this),
 +	m_z80(*this, Z80_TAG),
++	m_prom(*this, "prom"),
 +	m_z80_owns_bus(false),
 +	m_wait(false),
 +	m_bank(0),
@@ -260,17 +269,6 @@ index 00000000000..ae6feabe2da
 +{
 +	m_ram = std::make_unique<uint8_t[]>(0x10000);
 +	std::fill_n(m_ram.get(), 0x10000, 0);
-+
-+	// synthesize the (undumped) U26 page translation PROM, see header
-+	for (int page = 0; page < 0x100; page++)
-+	{
-+		uint8_t apple = (page + 0x90) & 0xff;
-+		if ((apple & 0xf0) == 0xc0)
-+			apple = (apple & 0x0f) | 0xf0;
-+		else if ((apple & 0xf0) == 0xf0)
-+			apple = (apple & 0x0f) | 0xc0;
-+		m_prom[page ^ 0x80] = apple;    // PROM sees /A15
-+	}
 +
 +	m_maincpu = machine().device<cpu_device>("maincpu");
 +
@@ -465,10 +463,10 @@ index 00000000000..ae6feabe2da
 +}
 diff --git a/src/devices/bus/a2bus/a2cpmcard.h b/src/devices/bus/a2bus/a2cpmcard.h
 new file mode 100644
-index 00000000000..b1ec6518e9d
+index 0000000000..d3ce682420
 --- /dev/null
 +++ b/src/devices/bus/a2bus/a2cpmcard.h
-@@ -0,0 +1,84 @@
+@@ -0,0 +1,86 @@
 +// license:BSD-3-Clause
 +// copyright-holders:Antigravity
 +/*********************************************************************
@@ -506,6 +504,7 @@ index 00000000000..b1ec6518e9d
 +	virtual void device_reset() override ATTR_COLD;
 +	virtual void device_post_load() override ATTR_COLD;
 +	virtual void device_add_mconfig(machine_config &config) override ATTR_COLD;
++	virtual const tiny_rom_entry *device_rom_region() const override ATTR_COLD;
 +
 +	// overrides of standard a2bus slot functions
 +	virtual uint8_t read_cnxx(uint8_t offset) override;
@@ -515,6 +514,7 @@ index 00000000000..b1ec6518e9d
 +
 +private:
 +	required_device<z80_device> m_z80;
++	required_region_ptr<uint8_t> m_prom; // U26 page translation PROM (512 x 8)
 +	cpu_device *m_maincpu = nullptr;
 +	emu_timer *m_rtc_timer = nullptr;
 +
@@ -525,11 +525,11 @@ index 00000000000..b1ec6518e9d
 +	bool m_tick;                        // U27 tick flip-flop (true = interrupt pending)
 +	bool m_apple_irq;                   // Apple /IRQ (true = asserted)
 +	std::unique_ptr<uint8_t[]> m_ram;   // 64K card DRAM
-+	uint8_t m_prom[0x100];              // U26 page translation PROM (upper half)
 +
 +	// card DRAM is selected in bank 1 and always for $F000-$FFFF
 +	bool is_local(offs_t offset) const { return m_bank || offset >= 0xf000; }
-+	uint16_t z80_to_apple(offs_t offset) const { return (m_prom[(offset >> 8) ^ 0x80] << 8) | (offset & 0xff); }
++	// PROM A0-A7 = Z80 A8-A14 and /A15 (U12), A8 (pin 19) tied high
++	uint16_t z80_to_apple(offs_t offset) const { return (m_prom[0x100 | ((offset >> 8) ^ 0x80)] << 8) | (offset & 0xff); }
 +
 +	void set_wait(bool state);
 +	void toggle_owner();

@@ -72,17 +72,15 @@
       The M1 half T-state is accumulated: every second opcode fetch in
       bank 1 costs one extra T-state.
 
-    U26 has not been dumped.  Its contents are synthesized from the
-    behaviour of the CP/M 3.01C boot loader / BIOS:
+    U26 (dumped): the PROM sees Z80 A15 through an inverter (U12), so
+    its index is (Z80 A15-A8) ^ $80; pin 19 (A8 of the PROM) is tied
+    high, so only the upper 256 bytes are used.  The lower half is an
+    identity table.  The upper half gives:
         Z80 $0000-$2FFF -> Apple $9000-$BFFF
-        Z80 $3000-$3FFF -> Apple $F000-$FFFF
-        Z80 $4000-$5FFF -> Apple $D000-$EFFF
+        Z80 $3000-$5FFF -> Apple $D000-$FFFF
         Z80 $6000-$6FFF -> Apple $C000-$CFFF (I/O)
         Z80 $7000-$EFFF -> Apple $0000-$7FFF
-    i.e. Apple = Z80 + $9000 with the $Cxxx / $Fxxx pages swapped.
-    The PROM sees Z80 A15 through an inverter (U12), so its index is
-    (Z80 A15-A8) ^ $80; pin 19 (A8 of the PROM) is tied high, so only
-    the upper 256 bytes are used.
+    (the same 4K remap as the Microsoft SoftCard).
 
 *********************************************************************/
 
@@ -116,6 +114,16 @@ void a2bus_cpmcard_device::z80_io(address_map &map)
 	map(0x0000, 0xffff).rw(FUNC(a2bus_cpmcard_device::z80_io_r), FUNC(a2bus_cpmcard_device::z80_io_w));
 }
 
+ROM_START( a2cpmcard )
+	ROM_REGION( 0x200, "prom", 0 )
+	ROM_LOAD( "r29623.u26", 0x000, 0x200, CRC(7b010a70) SHA1(e715c96d01ee99e4d9db0ec2d35833596582a818) )
+ROM_END
+
+const tiny_rom_entry *a2bus_cpmcard_device::device_rom_region() const
+{
+	return ROM_NAME( a2cpmcard );
+}
+
 //-------------------------------------------------
 //  device_add_mconfig - add device configuration
 //-------------------------------------------------
@@ -138,6 +146,7 @@ a2bus_cpmcard_device::a2bus_cpmcard_device(const machine_config &mconfig, device
 	device_t(mconfig, type, tag, owner, clock),
 	device_a2bus_card_interface(mconfig, *this),
 	m_z80(*this, Z80_TAG),
+	m_prom(*this, "prom"),
 	m_z80_owns_bus(false),
 	m_wait(false),
 	m_bank(0),
@@ -160,17 +169,6 @@ void a2bus_cpmcard_device::device_start()
 {
 	m_ram = std::make_unique<uint8_t[]>(0x10000);
 	std::fill_n(m_ram.get(), 0x10000, 0);
-
-	// synthesize the (undumped) U26 page translation PROM, see header
-	for (int page = 0; page < 0x100; page++)
-	{
-		uint8_t apple = (page + 0x90) & 0xff;
-		if ((apple & 0xf0) == 0xc0)
-			apple = (apple & 0x0f) | 0xf0;
-		else if ((apple & 0xf0) == 0xf0)
-			apple = (apple & 0x0f) | 0xc0;
-		m_prom[page ^ 0x80] = apple;    // PROM sees /A15
-	}
 
 	m_maincpu = machine().device<cpu_device>("maincpu");
 

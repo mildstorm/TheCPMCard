@@ -24,6 +24,7 @@
 - `mame/src/lib/formats/fdi_dsk.cpp`: MAME의 PC-98 FDI 포맷 구현을 재사용하는 래퍼
 - `mame/patches/mame-cpmcard.patch`: 새 파일과 MAME 빌드 목록/Apple II 슬롯 등록, a2bus의 `/IRQ` 변화 통지(`a2bus.cpp/.h`, `bus_irq_w()`)를 적용하는 패치
 - `mame/patches/mame-apple2e-backspace.patch`: Apple IIe Backspace 수정 패치
+- `mame/roms/a2cpmcard.zip`: 카드가 읽어 쓰는 U26 PROM 덤프(`r29623.u26`, 512바이트, CRC32 `7b010a70`)
 - `mame/screenshots/cpm-card-boot.png`: MAME 실행 화면
 
 **AppleWin (`applewin/`)**
@@ -45,9 +46,10 @@ cd mame
 git checkout 84981cc15cfc1429e48f098d80c6dd97bc82a0bc
 git apply ../TheCPMCard/mame/patches/mame-cpmcard.patch
 git apply ../TheCPMCard/mame/patches/mame-apple2e-backspace.patch
+cp ../TheCPMCard/mame/roms/a2cpmcard.zip roms/
 ```
 
-두 번째 패치는 Apple IIe의 Delete 키(호스트 Backspace 키)를 ASCII Backspace(`0x08`)로 매핑해 CP/M 명령행 편집이 동작하도록 합니다.
+`roms/a2cpmcard.zip`이 없으면 카드가 뜨지 않습니다. 두 번째 패치는 Apple IIe의 Delete 키(호스트 Backspace 키)를 ASCII Backspace(`0x08`)로 매핑해 CP/M 명령행 편집이 동작하도록 합니다.
 
 MAME 루트에서 Apple II 계열을 빌드합니다.
 
@@ -76,6 +78,8 @@ MAME는 기본적으로 전체 화면으로 실행됩니다. `-window -nomaximiz
 아래는 위 명령으로 실행해 CP/M Plus 3.01C가 표시된 화면입니다.
 
 ![ALS The CP/M Card running in MAME](mame/screenshots/cpm-card-boot.png)
+
+GSX-80 1.1 데모(`B:ALSDEMO`, 출력 장치 `1` - CRT)는 `CPM/CPMPlus-CPM PLUS REV 301B2/Rev301B2D1.DSK`로 부팅했을 때 그려집니다. 3.01C(`CPM.Disk1.DSK`)로 부팅하면 화면이 hi-res로 바뀌기만 하고 비어 있습니다. DDAPPLE 드라이버가 화면을 지울 때 부르는 6502 루틴(`$03E0`)을 3.01C의 6502 쪽 BIOS가 넣어 두지 않기 때문입니다(전부 `00`).
 
 ## AppleWin
 
@@ -108,6 +112,7 @@ Release\AppleWin.exe -s5 alscpmcard -d1 "..\TheCPMCard\CPM\CPM.Disk1.DSK"
 - 구현: AppleWin의 단일 Z80(VICE 코어)에 "보드" 연결 지점(`Z80Board`)을 추가해 카드가 메모리·I/O·클럭(뱅크 1 6 MHz + M1 연장, 뱅크 0 3 MHz)·레벨 `/INT`(IM 0/1/2)를 공급합니다. 보드가 없으면 SoftCard는 기존과 같습니다.
 - AppleWin은 한 번에 한 CPU만 돌리므로, 6502가 버스를 가진 동안 Z80이 자기 RAM에서 계속 도는 동작은 없습니다. CP/M Plus 3.01C는 항상 Apple 메모리에서 버스를 넘기므로 결과는 같습니다.
 - 확인: CP/M Plus 3.01C 부팅, `DIR`, `DATE`(흐르는 시계). SoftCard의 Microsoft CP/M 2.20B도 그대로 동작.
+- AppleWin 포팅은 아직 덤프 이전의 계산식으로 U26 표를 만듭니다. 덤프와는 Z80 `$3000-$5FFF`가 다릅니다(아래 "메모리 맵" 참고).
 
 아래는 AppleWin에서 `4`, `DIR`을 입력한 화면입니다.
 
@@ -133,11 +138,11 @@ Release\AppleWin.exe -s5 alscpmcard -d1 "..\TheCPMCard\CPM\CPM.Disk1.DSK"
 
 부품면: [photos/Scan_20261112_233251.jpg](photos/Scan_20261112_233251.jpg), 납땜면: [photos/Scan_20261112_233343.jpg](photos/Scan_20261112_233343.jpg)
 
-카드에는 **펌웨어 ROM이 없습니다**. 모든 코드는 6502가 디스크에서 읽어 옵니다. 프로그램된 부품은 U26 PROM 하나이며 아직 덤프되지 않았습니다.
+카드에는 **펌웨어 ROM이 없습니다**. 모든 코드는 6502가 디스크에서 읽어 옵니다. 프로그램된 부품은 U26 PROM 하나입니다. 2026-12-11에 [ROMReader](https://github.com/mildstorm/ROMReader)로 덤프했습니다(15회 읽기 모두 일치, `mame/roms/a2cpmcard.zip`). 카드 위치: [photos/u26_location.jpg](photos/u26_location.jpg).
 
 - **제어권 전환**: `$Cnxx` 쓰기(6502가 직접, 또는 Z80이 DMA로)가 있을 때마다 버스 소유권이 바뀌고, Z80이 버스를 가진 동안 카드가 /DMA를 겁니다. Z80 전체가 멈추지는 않습니다. 6502가 버스를 가진 동안 Apple 메모리에 접근할 때만 /WAIT이 걸리므로, 카드 DRAM에서는 6502와 동시에 실행될 수 있습니다(MAME의 재시도 가능한 메모리 접근으로 구현). `$Cnxx` 읽기는 해독하지 않습니다(오픈 버스).
 - **뱅크 래치(U27)**: Z80의 모든 I/O 쓰기에서 D0를 래치합니다. 포트 주소는 해독하지 않습니다. CP/M 3 BIOS는 포트 00에 `F0`(뱅크 0) / `FF`(뱅크 1)를 씁니다. Z80 I/O 읽기는 D0 = Apple /IRQ, D1-D7 = 1입니다.
-- **메모리 맵**: 뱅크 0(리셋 상태)에서 Z80 `$0000-$EFFF`는 U26을 거쳐 Apple 메모리로 갑니다. 테이블은 Z80 + `$9000`에 `$Cxxx`/`$Fxxx` 페이지를 맞바꾼 형태로 합성했습니다(Z80 `$0000-$2FFF` → `$9000-$BFFF`, `$3000` → `$F000`, `$4000-$5FFF` → `$D000-$EFFF`, `$6000` → `$C000` I/O, `$7000-$EFFF` → `$0000-$7FFF`). PROM에는 Z80 A15가 반전되어 들어갑니다. 뱅크 1에서는 `$0000-$EFFF`가 카드 DRAM입니다. `$F000-$FFFF`는 두 뱅크 모두 카드 DRAM입니다.
+- **메모리 맵**: 뱅크 0(리셋 상태)에서 Z80 `$0000-$EFFF`는 U26을 거쳐 Apple 메모리로 갑니다. PROM에는 Z80 A15가 반전되어 들어가고, 19번 핀(A8)이 High로 묶여 있어 위쪽 256바이트만 씁니다(아래쪽 절반은 입력 그대로 나오는 표). 덤프한 표는 Z80 `$0000-$2FFF` → `$9000-$BFFF`, `$3000-$5FFF` → `$D000-$FFFF`, `$6000` → `$C000` I/O, `$7000-$EFFF` → `$0000-$7FFF`로, Microsoft SoftCard와 같은 4K 재배치입니다. 덤프 전에는 3.01C 소프트웨어 동작으로 짐작한 표(`$3000` → `$F000`, `$4000-$5FFF` → `$D000-$EFFF`)를 썼고, 나머지 208칸은 덤프와 같았습니다. 뱅크 1에서는 `$0000-$EFFF`가 카드 DRAM입니다. `$F000-$FFFF`는 두 뱅크 모두 카드 DRAM입니다.
 - **실시간 클럭**: U1이 Apple Φ1을 2^14로 나눕니다(≈62.3 Hz). Z80 /INT = 틱 대기 OR Apple /IRQ(슬롯 30번 핀)입니다. 인터럽트 응답 때 틱을 지우고 `$F7`(IM 0에서 `RST 30h`)을 버스에 올립니다. 3.01C BIOS의 시계 핸들러(`$FB94`)는 60틱을 1초로 세므로 `DATE`의 시계가 흐르며, 실제 카드처럼 약 4% 빠릅니다.
 - **Z80 클럭**: 뱅크 1에서는 U6이 명령어 읽기마다 12 MHz 펄스 하나를 빼서 M1이 4.5 T-state가 됩니다(두 번 읽을 때마다 1 T-state 추가로 구현). 뱅크 0에서는 Apple Φ0가 high인 동안에만 분주기가 돌고, Φ0는 매 Apple 사이클의 정확히 50%가 high이므로 평균 3 MHz입니다(클럭 배율 0.5, 두 크리스털은 위상이 고정되지 않음).
 
@@ -148,7 +153,7 @@ CP/M Plus 3.01C 부팅 디스크(`CPM.Disk1.DSK`)를 디스어셈블해 확인�
 1. Disk II 부팅 ROM이 트랙 0의 로더를 `$0800`에 읽습니다. `$08FE` = `$00`(찾음 플래그), `$08FF` = `$C7`(검사 중인 슬롯)입니다.
 2. 로더(`$092A`)가 슬롯 7부터 1까지 `STA $Cn00`을 쓰고 `$08FE`를 봅니다. `$Cn00` 피연산자와 `$08FF`를 함께 1씩 줄입니다. 롬이 없으므로 이 쓰기로만 카드를 찾습니다.
 3. 쓰기를 받은 카드는 버스를 가져가고, Z80이 리셋 직후 상태 그대로 `$0000`(Apple `$9000`)부터 실행합니다.
-   - Apple `$E000`(언어 카드)을 읽고 반전해 다시 쓴 뒤 비교합니다. 언어 카드 RAM에 써지지 않을 때만 다음으로 진행합니다.
+   - Z80 `$5000`(Apple `$F000`, 언어 카드 영역)을 읽고 반전해 다시 쓴 뒤 비교합니다. 언어 카드 RAM에 써지지 않을 때만 다음으로 진행합니다.
    - `$08FF`에서 자기 슬롯을 읽어 `$03CA`에 저장하고, `$08FE` = `$FF`로 찾았다고 알립니다.
    - `$Cn00`에 써서 버스를 6502에 돌려줍니다.
 4. 6502가 `$08FE` ≠ 0을 보고 `$0970`으로 넘어가 CP/M을 읽습니다.

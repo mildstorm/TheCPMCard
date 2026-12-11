@@ -35,6 +35,7 @@ protected:
 	virtual void device_reset() override ATTR_COLD;
 	virtual void device_post_load() override ATTR_COLD;
 	virtual void device_add_mconfig(machine_config &config) override ATTR_COLD;
+	virtual const tiny_rom_entry *device_rom_region() const override ATTR_COLD;
 
 	// overrides of standard a2bus slot functions
 	virtual uint8_t read_cnxx(uint8_t offset) override;
@@ -44,6 +45,7 @@ protected:
 
 private:
 	required_device<z80_device> m_z80;
+	required_region_ptr<uint8_t> m_prom; // U26 page translation PROM (512 x 8)
 	cpu_device *m_maincpu = nullptr;
 	emu_timer *m_rtc_timer = nullptr;
 
@@ -54,11 +56,11 @@ private:
 	bool m_tick;                        // U27 tick flip-flop (true = interrupt pending)
 	bool m_apple_irq;                   // Apple /IRQ (true = asserted)
 	std::unique_ptr<uint8_t[]> m_ram;   // 64K card DRAM
-	uint8_t m_prom[0x100];              // U26 page translation PROM (upper half)
 
 	// card DRAM is selected in bank 1 and always for $F000-$FFFF
 	bool is_local(offs_t offset) const { return m_bank || offset >= 0xf000; }
-	uint16_t z80_to_apple(offs_t offset) const { return (m_prom[(offset >> 8) ^ 0x80] << 8) | (offset & 0xff); }
+	// PROM A0-A7 = Z80 A8-A14 and /A15 (U12), A8 (pin 19) tied high
+	uint16_t z80_to_apple(offs_t offset) const { return (m_prom[0x100 | ((offset >> 8) ^ 0x80)] << 8) | (offset & 0xff); }
 
 	void set_wait(bool state);
 	void toggle_owner();
