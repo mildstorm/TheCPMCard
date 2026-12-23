@@ -122,7 +122,7 @@ The image below shows AppleWin after typing `4` and `DIR`:
 
 | Program | Screen |
 |---|---|
-| `GSXROSE` | [Circular web](applewin/screenshots/gsx-rose.png), then a [bar chart](applewin/screenshots/gsx-chart.png) after Return |
+| `GSXROSE` | Return steps through: [circular web](applewin/screenshots/gsx-rose.png), [Lissajous lines](applewin/screenshots/gsx-lissa.png), [string art](applewin/screenshots/gsx-strings.png), [axes](applewin/screenshots/gsx-axes.png), [bar chart](applewin/screenshots/gsx-chart.png) |
 | `GSXCHART` | [Chart modelled on a DR Graph screen](applewin/screenshots/gsx-drgraph-style.png) |
 | `GSXDRAW` | [Picture modelled on a DR Draw screen](applewin/screenshots/gsx-drdraw-style.png) |
 

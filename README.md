@@ -122,7 +122,7 @@ Release\AppleWin.exe -s5 alscpmcard -d1 "..\TheCPMCard\CPM\CPM.Disk1.DSK"
 
 | 프로그램 | 화면 |
 |---|---|
-| `GSXROSE` | [원형 그물](applewin/screenshots/gsx-rose.png), Return을 누르면 [막대그래프](applewin/screenshots/gsx-chart.png) |
+| `GSXROSE` | Return으로 넘김: [원형 그물](applewin/screenshots/gsx-rose.png), [리사주 곡선](applewin/screenshots/gsx-lissa.png), [직선으로 만든 곡선](applewin/screenshots/gsx-strings.png), [좌표축](applewin/screenshots/gsx-axes.png), [막대그래프](applewin/screenshots/gsx-chart.png) |
 | `GSXCHART` | [DR Graph 화면을 본뜬 그래프](applewin/screenshots/gsx-drgraph-style.png) |
 | `GSXDRAW` | [DR Draw 화면을 본뜬 그림](applewin/screenshots/gsx-drdraw-style.png) |
 

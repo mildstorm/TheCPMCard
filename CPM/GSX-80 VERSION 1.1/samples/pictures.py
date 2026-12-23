@@ -60,10 +60,12 @@ RAW='''
 - .... .... .... ###. .... ....
 $ ..#. .### #.#. .### ###. ..#.
 A .##. #..# #..# #### #..# #..#
+B ###. #..# ###. #..# #..# ###.
 C .### #... #... #... #... .###
 D ###. #..# #..# #..# #..# ###.
 E #### #... ###. #... #... ####
 F #### #... ###. #... #... #...
+I ###. .#.. .#.. .#.. .#.. ###.
 J ...# ...# ...# ...# #..# .##.
 M #..# #### #### #..# #..# #..#
 N #..# ##.# ##.# #.## #.## #..#
@@ -73,6 +75,11 @@ R ###. #..# #..# ###. #.#. #..#
 S .### #... .##. ...# ...# ###.
 T ###. .#.. .#.. .#.. .#.. .#..
 U #..# #..# #..# #..# #..# .##.
+X #..# #..# .##. .##. #..# #..#
+Y #.#. #.#. #.#. .#.. .#.. .#..
+' .#.. .#.. .... .... .... ....
+, .... .... .... .... .#.. .#.. #...
+= .... .... ###. .... ###. ....
 a .... .... .### #..# #..# .###
 b #... #... ###. #..# #..# ###.
 c .... .... .### #... #... .###
@@ -103,6 +110,30 @@ def rose():
     p=Pic(); P=[(140+103*math.sin(k*math.pi/8),96-94*math.cos(k*math.pi/8)) for k in range(16)]
     for i in range(16):
         for j in range(i+1,16): p.pl(P[i],P[j])
+    return p
+def lissa():
+    """Lines joining (sin 3t, cos t) to (-sin 9t / 2, cos 9t / 2)."""
+    p=Pic(); n=180
+    for k in range(n):
+        t=2*math.pi*k/n
+        p.pl((139.5+139*math.sin(3*t),95.5-95*math.cos(t)),(139.5-69.5*math.sin(9*t),95.5-47.5*math.cos(9*t)))
+    return p
+def strings():
+    """The two FOR loops printed in the picture, clipped to 640x480."""
+    p=Pic(); X=lambda x:x*279/640; Y=lambda y:191-y*191/480
+    for i in range(1,641,10):
+        for x,e in ((i,640),(640-i,0)):          # (x,0) to (e,i)
+            y=min(i,480); p.pl((X(x),Y(0)),(X(x+(e-x)*y/i),Y(y)))
+    for x,a,b in ((27,'i,0','640,i'),(143,'640-i,0','0,i')):
+        for k,t in enumerate(['FOR i=1 TO 640 STEP 10',"  SET BEAM 'OFF'",'  SET POSITION '+a,"  SET BEAM 'ON'",'  SET POSITION '+b,'NEXT i']): p.small(t,x,3+8*k)
+    return p
+def axes():
+    """JUSTIFY STATEMENT page of DEMOGRAF."""
+    p=Pic(); p.small('JUSTIFY STATEMENT',2,18); L,B=56,148; p.pl((L,40),(L,B),(222,B))
+    for k in range(4):
+        y=40+36*k; p.pl((L-14,y),(L,y)); p.small(str(80-20*k),L-26,y-3)
+        if k: x=L+55*k+k//3; p.pl((x,B),(x,B+9)); p.small(str(20+20*k),x-5,B+12)
+    p.small('20',L-5,B+12)
     return p
 def bars():
     """Bar chart as GSX calls (opcode, points, integers): text, line styles and fills by the driver."""

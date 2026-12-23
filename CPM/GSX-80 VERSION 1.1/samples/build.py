@@ -185,7 +185,8 @@ def main():
     output = sys.argv[1] if len(sys.argv) > 1 else OUTPUT
     disk = Disk(SOURCE)
     loader = disk.read(b'ALSDEMO COM')[:0x380]
-    for name, pages in ((b'GSXROSE COM', (pictures.rose(), pictures.bars())),
+    for name, pages in ((b'GSXROSE COM', (pictures.rose(), pictures.lissa(), pictures.strings(),
+                                          pictures.axes(), pictures.bars())),
                         (b'GSXCHARTCOM', (pictures.chart(),)), (b'GSXDRAW COM', (pictures.draw(),))):
         com = loader + player(play_list(*pages))
         disk.add(name, com)
