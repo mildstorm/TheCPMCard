@@ -118,6 +118,16 @@ Release\AppleWin.exe -s5 alscpmcard -d1 "..\TheCPMCard\CPM\CPM.Disk1.DSK"
 
 ![ALS The CP/M Card running in AppleWin](applewin/screenshots/cpm-card-boot.png)
 
+`CPM/GSX-80 VERSION 1.1/GSX80D1-ROSE.DSK`는 GSX80D1에 GSX-80 예제 프로그램 세 개를 더한 사본입니다. 3.01B2로 부팅한 뒤 드라이브 B에서 실행합니다.
+
+| 프로그램 | 화면 |
+|---|---|
+| `GSXROSE` | [원형 그물](applewin/screenshots/gsx-rose.png), Return을 누르면 [막대그래프](applewin/screenshots/gsx-chart.png) |
+| `GSXCHART` | [DR Graph 화면을 본뜬 그래프](applewin/screenshots/gsx-drgraph-style.png) |
+| `GSXDRAW` | [DR Draw 화면을 본뜬 그림](applewin/screenshots/gsx-drdraw-style.png) |
+
+원래 디스크의 `ALSDEMO`는 [이렇게](applewin/screenshots/gsx-alsdemo.png) 표시됩니다.
+
 ## 공통 자료
 
 두 포팅이 함께 따르는 하드웨어 설명과, 함께 쓰는 디스크(`CPM/`)·사진(`photos/`)입니다.

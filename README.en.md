@@ -118,6 +118,16 @@ The image below shows AppleWin after typing `4` and `DIR`:
 
 ![ALS The CP/M Card running in AppleWin](applewin/screenshots/cpm-card-boot.png)
 
+`CPM/GSX-80 VERSION 1.1/GSX80D1-ROSE.DSK` is a copy of GSX80D1 with three added GSX-80 sample programs. Boot 3.01B2 and run them from drive B.
+
+| Program | Screen |
+|---|---|
+| `GSXROSE` | [Circular web](applewin/screenshots/gsx-rose.png), then a [bar chart](applewin/screenshots/gsx-chart.png) after Return |
+| `GSXCHART` | [Chart modelled on a DR Graph screen](applewin/screenshots/gsx-drgraph-style.png) |
+| `GSXDRAW` | [Picture modelled on a DR Draw screen](applewin/screenshots/gsx-drdraw-style.png) |
+
+The original disk's `ALSDEMO` looks like [this](applewin/screenshots/gsx-alsdemo.png).
+
 ## Shared material
 
 The hardware description both ports follow, and the disks (`CPM/`) and photos (`photos/`) they share.
