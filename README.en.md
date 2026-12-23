@@ -126,7 +126,7 @@ The image below shows AppleWin after typing `4` and `DIR`:
 | `GSXCHART` | [Chart modelled on a DR Graph screen](applewin/screenshots/gsx-drgraph-style.png) |
 | `GSXDRAW` | [Picture modelled on a DR Draw screen](applewin/screenshots/gsx-drdraw-style.png) |
 
-The original disk's `ALSDEMO` looks like [this](applewin/screenshots/gsx-alsdemo.png).
+The source and build steps are in [samples](<CPM/GSX-80 VERSION 1.1/samples/README.md>). The original disk's `ALSDEMO` looks like [this](applewin/screenshots/gsx-alsdemo.png).
 
 ## Shared material
 

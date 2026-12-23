@@ -126,7 +126,7 @@ Release\AppleWin.exe -s5 alscpmcard -d1 "..\TheCPMCard\CPM\CPM.Disk1.DSK"
 | `GSXCHART` | [DR Graph 화면을 본뜬 그래프](applewin/screenshots/gsx-drgraph-style.png) |
 | `GSXDRAW` | [DR Draw 화면을 본뜬 그림](applewin/screenshots/gsx-drdraw-style.png) |
 
-원래 디스크의 `ALSDEMO`는 [이렇게](applewin/screenshots/gsx-alsdemo.png) 표시됩니다.
+소스와 빌드 방법은 [samples](<CPM/GSX-80 VERSION 1.1/samples/README.md>)에 있습니다. 원래 디스크의 `ALSDEMO`는 [이렇게](applewin/screenshots/gsx-alsdemo.png) 표시됩니다.
 
 ## 공통 자료
 
