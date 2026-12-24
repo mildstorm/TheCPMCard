@@ -128,7 +128,13 @@ Release\AppleWin.exe -s5 alscpmcard -d1 "..\TheCPMCard\CPM\CPM.Disk1.DSK"
 
 소스와 빌드 방법은 [samples](<CPM/GSX-80 VERSION 1.1/samples/README.md>)에 있습니다. 원래 디스크의 `ALSDEMO`는 [이렇게](applewin/screenshots/gsx-alsdemo.png) 표시됩니다.
 
-`GSX80D1-DHGR.DSK`는 같은 프로그램을 560x192(더블 하이레스)로 표시하는 디스크입니다: [원형 그물](applewin/screenshots/gsx-dhgr-rose.png), [리사주 곡선](applewin/screenshots/gsx-dhgr-lissa.png), [직선으로 만든 곡선](applewin/screenshots/gsx-dhgr-strings.png), [DR Graph 화면](applewin/screenshots/gsx-dhgr-drgraph-style.png), [DR Draw 화면](applewin/screenshots/gsx-dhgr-drdraw-style.png). 128K Apple //e가 필요하며 에뮬레이터에서만 확인했습니다. 설명은 [dhgr](<CPM/GSX-80 VERSION 1.1/dhgr/README.md>)에 있습니다.
+`GSX80D1-DHGR.DSK`는 같은 프로그램을 560x192(더블 하이레스)로 표시하는 디스크입니다. 128K Apple //e가 필요하며 에뮬레이터에서만 확인했습니다. 설명은 [dhgr](<CPM/GSX-80 VERSION 1.1/dhgr/README.md>)에 있습니다. 아래는 AppleWin에서 실행한 화면입니다.
+
+| | |
+|:---:|:---:|
+| <a href="applewin/screenshots/gsx-dhgr-rose.png"><img src="applewin/screenshots/gsx-dhgr-rose.png" alt="원형 그물 (GSXROSE), 560x192" width="400"></a><br>원형 그물 (`GSXROSE`) | <a href="applewin/screenshots/gsx-dhgr-lissa.png"><img src="applewin/screenshots/gsx-dhgr-lissa.png" alt="리사주 곡선 (GSXROSE), 560x192" width="400"></a><br>리사주 곡선 (`GSXROSE`) |
+| <a href="applewin/screenshots/gsx-dhgr-strings.png"><img src="applewin/screenshots/gsx-dhgr-strings.png" alt="직선으로 만든 곡선 (GSXROSE), 560x192" width="400"></a><br>직선으로 만든 곡선 (`GSXROSE`) | <a href="applewin/screenshots/gsx-dhgr-chart.png"><img src="applewin/screenshots/gsx-dhgr-chart.png" alt="막대그래프 (GSXROSE), 560x192" width="400"></a><br>막대그래프 (`GSXROSE`) |
+| <a href="applewin/screenshots/gsx-dhgr-drgraph-style.png"><img src="applewin/screenshots/gsx-dhgr-drgraph-style.png" alt="DR Graph 화면 (GSXCHART), 560x192" width="400"></a><br>DR Graph 화면 (`GSXCHART`) | <a href="applewin/screenshots/gsx-dhgr-drdraw-style.png"><img src="applewin/screenshots/gsx-dhgr-drdraw-style.png" alt="DR Draw 화면 (GSXDRAW), 560x192" width="400"></a><br>DR Draw 화면 (`GSXDRAW`) |
 
 ## 공통 자료
 

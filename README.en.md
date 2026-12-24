@@ -128,7 +128,13 @@ The image below shows AppleWin after typing `4` and `DIR`:
 
 The source and build steps are in [samples](<CPM/GSX-80 VERSION 1.1/samples/README.md>). The original disk's `ALSDEMO` looks like [this](applewin/screenshots/gsx-alsdemo.png).
 
-`GSX80D1-DHGR.DSK` shows the same programs at 560x192 (double hi-res): [circular web](applewin/screenshots/gsx-dhgr-rose.png), [Lissajous lines](applewin/screenshots/gsx-dhgr-lissa.png), [string art](applewin/screenshots/gsx-dhgr-strings.png), [DR Graph screen](applewin/screenshots/gsx-dhgr-drgraph-style.png), [DR Draw screen](applewin/screenshots/gsx-dhgr-drdraw-style.png). It needs a 128K Apple //e and has only been tested in emulators. See [dhgr](<CPM/GSX-80 VERSION 1.1/dhgr/README.md>) (Korean).
+`GSX80D1-DHGR.DSK` shows the same programs at 560x192 (double hi-res). It needs a 128K Apple //e and has only been tested in emulators. See [dhgr](<CPM/GSX-80 VERSION 1.1/dhgr/README.md>) (Korean). The screens below are from AppleWin.
+
+| | |
+|:---:|:---:|
+| <a href="applewin/screenshots/gsx-dhgr-rose.png"><img src="applewin/screenshots/gsx-dhgr-rose.png" alt="Circular web (GSXROSE), 560x192" width="400"></a><br>Circular web (`GSXROSE`) | <a href="applewin/screenshots/gsx-dhgr-lissa.png"><img src="applewin/screenshots/gsx-dhgr-lissa.png" alt="Lissajous lines (GSXROSE), 560x192" width="400"></a><br>Lissajous lines (`GSXROSE`) |
+| <a href="applewin/screenshots/gsx-dhgr-strings.png"><img src="applewin/screenshots/gsx-dhgr-strings.png" alt="String art (GSXROSE), 560x192" width="400"></a><br>String art (`GSXROSE`) | <a href="applewin/screenshots/gsx-dhgr-chart.png"><img src="applewin/screenshots/gsx-dhgr-chart.png" alt="Bar chart (GSXROSE), 560x192" width="400"></a><br>Bar chart (`GSXROSE`) |
+| <a href="applewin/screenshots/gsx-dhgr-drgraph-style.png"><img src="applewin/screenshots/gsx-dhgr-drgraph-style.png" alt="DR Graph screen (GSXCHART), 560x192" width="400"></a><br>DR Graph screen (`GSXCHART`) | <a href="applewin/screenshots/gsx-dhgr-drdraw-style.png"><img src="applewin/screenshots/gsx-dhgr-drdraw-style.png" alt="DR Draw screen (GSXDRAW), 560x192" width="400"></a><br>DR Draw screen (`GSXDRAW`) |
 
 ## Shared material
 
