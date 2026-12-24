@@ -13,7 +13,7 @@ import pictures
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(HERE, '..', 'GSX80D1.DSK')
 OUTPUT = os.path.join(HERE, '..', 'GSX80D1-ROSE.DSK')
-W, H = 280, 192                 # DDAPPLE resolution
+H = 192
 
 
 def words(*v):
@@ -73,8 +73,15 @@ class Disk:
 
 
 # ---- Picture list: GSX calls [op][points][ints][points...][ints...], plus
-#      FE/FD [n] n*(x,y) = polyline in pixels (FD: x offset by 24), FF = wait for Return, 0 = end
-X = [(x + .5) * 32768 / W for x in range(W)]            # pixel -> GSX coordinate
+#      FE/FD [n] n*(x,y) = polyline in pixels (FD: x offset by W-256), FF = wait for Return, 0 = end
+def use(k):
+    """k = 1: 280x192 (DDAPPLE), k = 2: 560x192 (DDDHGR)"""
+    global W, X
+    pictures.K, W = k, 280 * k
+    X = [(x + .5) * 32768 / W for x in range(W)]        # pixel -> GSX coordinate
+
+
+use(1)
 Y = [(H - 1 - y + .5) * 32768 / H for y in range(H)]
 
 
@@ -85,11 +92,15 @@ def call(op, pts=(), ints=()):
 def lines(pic):
     out = b''
     for line in pic.p:
+        if isinstance(line, tuple):                     # text, bottom left corner
+            x, y, text = line
+            out += call(8, [(X[x], Y[y])], text.encode())
+            continue
         xs = [x for x, _ in line]
         if max(xs) < 256:
             out += bytes([0xfe, len(line)] + [v for p in line for v in p])
-        elif min(xs) >= 24:
-            out += bytes([0xfd, len(line)] + [v for x, y in line for v in (x - 24, y)])
+        elif min(xs) >= W - 256:
+            out += bytes([0xfd, len(line)] + [v for x, y in line for v in (x - W + 256, y)])
         else:
             out += call(6, [(X[x], Y[y]) for x, y in line])
     return out
@@ -113,7 +124,7 @@ def player(data):
         0xfe, 0xff, 0xca, ('wait', 0),  # CP   0FFh / JP Z,wait
         0x11, ('xtab', 0),              # LD   DE,xtab
         0xfe, 0xfe, 0xca, ('line', 0),  # CP   0FEh / JP Z,line
-        0x11, ('xtab', 48),             # LD   DE,xtab+24*2
+        0x11, ('xtab', 2 * (W - 256)),  # LD   DE,xtab+(W-256)*2
         0xfe, 0xfd, 0xca, ('line', 0),  # CP   0FDh / JP Z,line
         0x32, ('contrl', 0),            # LD   (contrl),A     ; opcode
         0x23, 0x7e,                     # INC  HL / LD A,(HL)
@@ -181,9 +192,7 @@ def player(data):
     return bytes(out)
 
 
-def main():
-    output = sys.argv[1] if len(sys.argv) > 1 else OUTPUT
-    disk = Disk(SOURCE)
+def add_programs(disk):
     loader = disk.read(b'ALSDEMO COM')[:0x380]
     for name, pages in ((b'GSXROSE COM', (pictures.rose(), pictures.lissa(), pictures.strings(),
                                           pictures.axes(), pictures.bars())),
@@ -191,6 +200,12 @@ def main():
         com = loader + player(play_list(*pages))
         disk.add(name, com)
         print(name.decode(), len(com), 'bytes')
+
+
+def main():
+    output = sys.argv[1] if len(sys.argv) > 1 else OUTPUT
+    disk = Disk(SOURCE)
+    add_programs(disk)
     with open(output, 'wb') as f:
         f.write(disk.d)
 

@@ -1,6 +1,6 @@
 # GSX-80 예제 프로그램
 
-`GSXROSE`, `GSXCHART`, `GSXDRAW`의 소스입니다. GSX-80(BDOS 115)을 호출해 280x192 화면에 그림을 표시합니다.
+`GSXROSE`, `GSXCHART`, `GSXDRAW`의 소스입니다. GSX-80(BDOS 115)을 호출해 280x192 화면에 그림을 표시합니다. 같은 그림의 560x192판은 [dhgr](../dhgr/README.md)에서 만듭니다.
 
 ```
 python build.py [출력.dsk]

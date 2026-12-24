@@ -128,6 +128,8 @@ Release\AppleWin.exe -s5 alscpmcard -d1 "..\TheCPMCard\CPM\CPM.Disk1.DSK"
 
 소스와 빌드 방법은 [samples](<CPM/GSX-80 VERSION 1.1/samples/README.md>)에 있습니다. 원래 디스크의 `ALSDEMO`는 [이렇게](applewin/screenshots/gsx-alsdemo.png) 표시됩니다.
 
+`GSX80D1-DHGR.DSK`는 같은 프로그램을 560x192(더블 하이레스)로 표시하는 디스크입니다: [원형 그물](applewin/screenshots/gsx-dhgr-rose.png), [리사주 곡선](applewin/screenshots/gsx-dhgr-lissa.png), [직선으로 만든 곡선](applewin/screenshots/gsx-dhgr-strings.png), [DR Graph 화면](applewin/screenshots/gsx-dhgr-drgraph-style.png), [DR Draw 화면](applewin/screenshots/gsx-dhgr-drdraw-style.png). 128K Apple //e가 필요하며 에뮬레이터에서만 확인했습니다. 설명은 [dhgr](<CPM/GSX-80 VERSION 1.1/dhgr/README.md>)에 있습니다.
+
 ## 공통 자료
 
 두 포팅이 함께 따르는 하드웨어 설명과, 함께 쓰는 디스크(`CPM/`)·사진(`photos/`)입니다.

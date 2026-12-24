@@ -128,6 +128,8 @@ The image below shows AppleWin after typing `4` and `DIR`:
 
 The source and build steps are in [samples](<CPM/GSX-80 VERSION 1.1/samples/README.md>). The original disk's `ALSDEMO` looks like [this](applewin/screenshots/gsx-alsdemo.png).
 
+`GSX80D1-DHGR.DSK` shows the same programs at 560x192 (double hi-res): [circular web](applewin/screenshots/gsx-dhgr-rose.png), [Lissajous lines](applewin/screenshots/gsx-dhgr-lissa.png), [string art](applewin/screenshots/gsx-dhgr-strings.png), [DR Graph screen](applewin/screenshots/gsx-dhgr-drgraph-style.png), [DR Draw screen](applewin/screenshots/gsx-dhgr-drdraw-style.png). It needs a 128K Apple //e and has only been tested in emulators. See [dhgr](<CPM/GSX-80 VERSION 1.1/dhgr/README.md>) (Korean).
+
 ## Shared material
 
 The hardware description both ports follow, and the disks (`CPM/`) and photos (`photos/`) they share.
